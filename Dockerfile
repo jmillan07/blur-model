@@ -2,8 +2,9 @@ FROM python:3.11-slim
 
 WORKDIR /app
 
-# Instalar dependencias del sistema para OpenCV
+# Dependencias del sistema para OpenCV / YOLO
 RUN apt-get update && apt-get install -y \
+    libgl1 \
     libglib2.0-0 \
     libsm6 \
     libxext6 \
@@ -11,16 +12,14 @@ RUN apt-get update && apt-get install -y \
     libgomp1 \
     && rm -rf /var/lib/apt/lists/*
 
-# Copiar requirements
+# Copiar requirements e instalar dependencias
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copiar código y modelo
-COPY main.py .
-COPY assets/ assets/
+# Copiar proyecto (incluye assets/models/blur_best.onnx por defecto)
+COPY . .
 
-# Exponer puerto
-EXPOSE 8000
+# Mismo puerto por defecto que config.py / .env
+EXPOSE 9000
 
-# Comando para ejecutar
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "9000"]

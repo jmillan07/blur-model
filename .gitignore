@@ -1,16 +1,51 @@
+# --- Secretos y entorno local (NUNCA subir) ---
+.env
+.env.local
+.env.production
+# !.env.example → el ejemplo SÍ se sube (sin secretos reales)
+*.pem
+*.key
+
+# Python
 __pycache__/
 *.py[cod]
 *$py.class
 *.so
 .Python
-env/
-venv/
-ENV/
-.venv
-.env
-.DS_Store
-# assets/
+pip-log.txt
+pip-delete-this-directory.txt
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.eggs/
+dist/
+build/
 
-# Logs
+# Entornos virtuales (cada clon crea el suyo con pip install -r requirements.txt)
+venv/
+.venv/
+env/
+ENV/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Logs y salidas de ejecución
 logs/
 *.log
+
+# Vídeos generados localmente (no subir grabaciones procesadas)
+salida*.mp4
+*_blur*.mp4
+
+# Pesos de modelo (pesados; ver README / download_face_model.py)
+assets/models/*.pt
+assets/models/*.onnx
+assets/models/*.engine
+# Mantener la carpeta vacía en git:
+!assets/models/.gitkeep
